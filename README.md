@@ -10,8 +10,8 @@
 [docs-dev-img]: https://img.shields.io/badge/docs-dev-blue.svg
 [docs-dev-url]: https://kyungminlee.org/FiniteTemperatureLanczos.jl/dev
 
-[githubaction-img]: https://github.com/kyungminlee/FiniteTemperatureLanczos.jl/workflows/Build/badge.svg
-[githubaction-url]: https://github.com/kyungminlee/FiniteTemperatureLanczos.jl/actions?query=workflow%3ABuild
+[githubaction-img]: https://github.com/kyungminlee/FiniteTemperatureLanczos.jl/actions/workflows/CI.yml/badge.svg?branch=main
+[githubaction-url]: https://github.com/kyungminlee/FiniteTemperatureLanczos.jl/actions/workflows/CI.yml
 
 [codecov-img]: https://codecov.io/gh/kyungminlee/FiniteTemperatureLanczos.jl/branch/master/graph/badge.svg
 [codecov-url]: https://codecov.io/gh/kyungminlee/FiniteTemperatureLanczos.jl
