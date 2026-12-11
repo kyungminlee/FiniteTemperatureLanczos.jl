@@ -14,7 +14,9 @@ makedocs(
     ]
   )
 
-deploydocs(;
-    repo="github.com/kyungminlee/FiniteTemperatureLanczos.jl.git",
-    devbranch="main",
-)
+if !("local" in ARGS)
+    deploydocs(;
+        repo="github.com/kyungminlee/FiniteTemperatureLanczos.jl.git",
+        devbranch="main",
+    )
+end
