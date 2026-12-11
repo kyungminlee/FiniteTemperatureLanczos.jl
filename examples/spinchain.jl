@@ -51,13 +51,19 @@ function main()
 
     global Eavgs = vcat(collect(transpose(sum(Es, dims=1) ./ sum(zs, dims=1)))...)
     global E2avgs = vcat(collect(transpose(sum(E2s, dims=1) ./ sum(zs, dims=1)))...)
-    # h = Matrix(hamiltonian_rep)
-    # global Eavgs_true = [    minimum(eigvals(Hermitian(h)))    ]
-    # append!(Eavgs_true, tr(h * exp(-Hermitian(h ./ t))) / tr(exp(-Hermitian(h ./ t)))  for t in temperatures[2:end])
-    # plot(temperatures, Eavgs, label="FTLM")
-    plot(temperatures, (E2avgs - Eavgs.^2) ./ temperatures.^2 ./ 8, label="FTLM", xlims=(0, 2))
-    # plot!(temperatures, Eavgs_true, label="Direct")
-    # return Eavgs
+
+    # Specific heat per site from full diagonalization, for comparison
+    energies = eigvals(Hermitian(Matrix(hamiltonian_rep)))
+    exact_specific_heat = map(temperatures) do t
+        weights = exp.(-(energies .- minimum(energies)) ./ t)
+        z = sum(weights)
+        E = sum(weights .* energies) / z
+        E2 = sum(weights .* energies.^2) / z
+        return (E2 - E^2) / t^2 / n
+    end
+
+    plot(temperatures, (E2avgs - Eavgs.^2) ./ temperatures.^2 ./ n, label="FTLM", xlims=(0, 2))
+    plot!(temperatures, exact_specific_heat, label="Exact")
 end
 
 main()
