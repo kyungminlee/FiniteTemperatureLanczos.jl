@@ -7,3 +7,8 @@ Printf = "de0858da-6303-5e67-8744-51eddeeeb8d7"
 ProgressMeter = "92933f4c-e287-5a05-a399-4b506db050ca"
 QuantumHamiltonian = "ca2024c7-d5ca-47dc-aafc-db87cbdab76e"
 Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+
+[compat]
+KrylovKit = "0.10"
+Plots = "1"
+ProgressMeter = "1"
