@@ -7,7 +7,6 @@ makedocs(
     sitename="FiniteTemperatureLanczos.jl",
     format=Documenter.HTML(prettyurls=!("local" in ARGS)),
     authors="Kyungmin Lee",
-    warnonly=[:missing_docs],
     checkdocs=:all,
     pages = [
         "Home" => "index.md",
