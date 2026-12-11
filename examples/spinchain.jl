@@ -1,4 +1,3 @@
-using LatticeTools
 using QuantumHamiltonian
 using ProgressMeter
 using LinearAlgebra
@@ -8,7 +7,7 @@ using Plots
 using FiniteTemperatureLanczos
 
 function main()
-    global temperatures = 0.0:0.1:4
+    global temperatures = 0.1:0.1:4
     n = 8
     (hs, spin) = QuantumHamiltonian.Toolkit.spin_system(n, 1//2)
     hamiltonian = NullOperator()

@@ -11,6 +11,7 @@ makedocs(
     checkdocs=:all,
     pages = [
         "Home" => "index.md",
+        "API" => "api.md",
     ]
   )
 
